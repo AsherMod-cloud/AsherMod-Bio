@@ -36,7 +36,7 @@ no playful rotations — those read as "old template".
 | `.btn` system (44px min, weight 700, radius 12) | Kept; primary/ghost/icon variants (§5) |
 | `.site-header` sticky + blur + border-bottom | Adopted; replaces floating top buttons |
 | Hero grid `1.04fr/.96fr` @ ≥980px, eyebrow pill, point chips | Adopted for the profile hero (§6) |
-| `.tool-card` (radius-xl, 6px gradient top-bar) | Adopted for profile card + featured projects |
+| `.tool-card` (radius-xl, 6px gradient top-bar) | Adopted for profile card + main projects |
 | `.roundel` 44px tinted icon tile | Adopted for link rows and project icons |
 | Faint hero grid pattern, masked top | Kept, subtler; rose/blue shapes + dots + rotated highlight **dropped** |
 | Hard offset shadow `10px 10px 0 …` | **Dropped** — soft layered shadows only |
@@ -137,7 +137,7 @@ One family, weight-driven hierarchy (Asher-Save does exactly this):
 | **Eyebrow pill** | Surface bg, 1.5px border, 9px accent square block, uppercase 800 (§3). Section headers: eyebrow + title + lead pattern (Asher-Save hero). |
 | **Profile hero** | 2-col grid ≥980px (copy 1.04fr / card .96fr), 1-col below. Left: eyebrow "Independent Developer & Digital Creator", name as H1, lead bio (existing text), point-chips row (Focus areas count / Android & Web / ∞ experiments — factual only). Right: profile card = Asher-Save `.tool-card` pattern: 6px blue→violet top-bar, radius-xl, avatar + name + bio + status row + primary CTA ("Lihat Project" → #projects). Background: faint masked grid + two whisper radial glows (blue 18% α, violet 12% α max). |
 | **About** | Two-col on desktop: narrative card + focus/tech chip groups as tinted pills (`.chip` → tint-blue bg, radius-full). No centred text block. |
-| **Projects showcase** | Featured = 2-col grid cards with gradient top-bar, badge, tags, arrow link. Other categories = compact rows (roundel icon + title/desc + arrow). Filter = segmented pill group (surface track, active = accent fill). Cards `hidden` per filter (existing JS kept). |
+| **Projects showcase** | Main Project = 2-col grid cards with gradient top-bar, badge, tags, arrow link. Other categories = compact rows (roundel icon + title/desc + arrow). Filter = segmented pill group (surface track, active = accent fill). Cards `hidden` per filter (existing JS kept). |
 | **Link rows** | Surface card, 1.5px border, radius14, 44px tint roundel icon left, label left-aligned (not centred), chevron/arrow right ghost. Hover: border-strong + surface-2 + shadow-sm. Ripple JS removed. |
 | **Donation** | 3 tiles, same card system; brand initials kept, gradients muted to tints. |
 | **Modal / Notify / QR** | Restyle only: surface bg, radius-xl, `--card-shadow-hover`, 200ms token. JS unchanged. |
@@ -156,7 +156,7 @@ One family, weight-driven hierarchy (Asher-Save does exactly this):
 │  ─────────────────────────────────────────────────────────────────── └─────────┘ │
 │  About        (narrative card | focus/tech chips)                                │
 │  Projects     [segmented filter]                                                 │
-│               ┌──────────────┐  ┌──────────────┐  featured grid                 │
+│               ┌──────────────┐  ┌──────────────┐  main grid                 │
 │               └──────────────┘  └──────────────┘                                │
 │               compact rows for Tools / Side / Experiments                        │
 │  Links        (max 640 centred, roundel rows)                                    │
@@ -164,7 +164,7 @@ One family, weight-driven hierarchy (Asher-Save does exactly this):
 │  footer ───────────────────────────────────────────────────────────────────────── │
 └──────────────────────────────────────────────────────────────────────────────────┘
 Mobile (<640): single column, nav hidden (brand + actions remain), hero stacks,
-featured grid 1-col, filter wraps. Breakpoints: 640 / 880 / 980 / 1024.
+main grid 1-col, filter wraps. Breakpoints: 640 / 880 / 980 / 1024.
 ```
 
 Breakpoints are tokenised and tested at 375 / 768 / 1024 / 1440, both themes,
@@ -197,7 +197,7 @@ the slim header pattern with back-link. Content and URLs unchanged.
 - [ ] Replace `:root` tokens + fonts in `index.html`, `referral.html` (§2–§4)
 - [ ] Rewrite component CSS (§5), retire particle/smoke/ring/shine/FAB code+JS
 - [ ] New sticky header markup; remap share/theme handlers (IDs kept)
-- [ ] Hero 2-col + profile card; About 2-col; Projects featured grid + rows
+- [ ] Hero 2-col + profile card; About 2-col; Projects main grid + rows
 - [ ] Link rows with roundels; donation/modal/notify restyle (JS untouched)
 - [ ] Verify: 375/768/1024/1440, dark+light, reduced-motion, lite-mode, filter,
       modals, share, secret game, referral links, JSON-LD sync

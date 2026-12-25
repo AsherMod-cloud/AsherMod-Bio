@@ -205,7 +205,7 @@
         :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
         ::selection { background: var(--color-accent); color: #fff; }
         [hidden] { display: none !important; }
-        .container { width: min(calc(100% - 48px), 920px); margin-inline: auto; }
+        .container { width: min(calc(100% - 48px), 1080px); margin-inline: auto; }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
         button { font: inherit; color: inherit; cursor: pointer; }
         a { color: inherit; }
@@ -272,7 +272,7 @@
         .profile-card { position: relative; overflow: hidden; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-xl); padding: 30px 26px 24px; box-shadow: var(--card-shadow); max-width: 460px; margin-inline: auto; width: 100%; transition: box-shadow var(--transition), border-color var(--transition); }
         .profile-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--color-accent) 0 55%, var(--color-violet) 100%); }
         .profile-card:hover { border-color: var(--color-border-strong); box-shadow: var(--card-shadow-hover); }
-        .avatar-container { position: relative; width: 96px; height: 96px; margin: 6px 0 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .avatar-container { position: relative; width: 96px; height: 96px; margin: 6px 0 16px; cursor: default; -webkit-tap-highlight-color: transparent; }
         .avatar { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 3px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, linear-gradient(135deg, var(--color-accent), var(--color-violet)) border-box; }
         .avatar img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
         .profile-card h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-foreground); line-height: 1.25; }
@@ -306,12 +306,12 @@
         .project-filter button:hover { color: var(--color-foreground); }
         .project-filter button.active { background: var(--color-accent); color: #fff; }
         .project-category-title { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--color-tertiary); margin: 8px 0 16px; }
-        .project-featured-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; margin-bottom: 8px; }
-        @media (min-width: 880px) { .project-featured-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        .project-Main-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; margin-bottom: 8px; }
+        @media (min-width: 880px) { .project-Main-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
         .project-card { position: relative; overflow: hidden; }
         .project-card[hidden] { display: none; }
-        .project-featured::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--color-accent) 0 55%, var(--color-violet) 100%); }
-        .project-featured { padding-top: 30px; }
+        .project-Main::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--color-accent) 0 55%, var(--color-violet) 100%); }
+        .project-Main { padding-top: 30px; }
         .project-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 10px; text-decoration: none; }
         .project-row .roundel { flex: none; }
         .project-row .project-main { flex: 1; min-width: 0; }
@@ -326,7 +326,7 @@
         .roundel { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--color-tint-blue); color: var(--color-tint-blue-fg); }
 
         /* ---------- Links ---------- */
-        .links-wrap { max-width: 600px; margin-inline: auto; }
+        .links-wrap { max-width: 640px; margin-inline: auto; }
         .links-container { display: flex; flex-direction: column; gap: 12px; }
         .link-btn { display: flex; align-items: center; gap: 14px; padding: 12px 14px; min-height: 56px; border-radius: var(--radius-md); background: var(--color-surface); border: 1.5px solid var(--color-border); color: var(--color-foreground); font-weight: 600; font-size: .95rem; text-decoration: none; box-shadow: var(--shadow-sm); transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition), transform var(--transition); }
         .link-btn:hover { border-color: var(--color-border-strong); background: var(--color-surface-2); box-shadow: var(--shadow-md); transform: translateY(-1px); }
@@ -390,16 +390,6 @@
         .qr-fullscreen-close { width: 100%; padding: 14px; min-height: 48px; border-radius: 12px; background: var(--color-surface-2); border: 1.5px solid var(--color-border); color: var(--color-foreground); font-weight: 700; font-size: .82rem; letter-spacing: 1.5px; text-transform: uppercase; }
         .qr-fullscreen-close:hover { border-color: var(--color-border-strong); }
 
-        /* ---------- Secret game overlay ---------- */
-        .game-overlay { position: fixed; inset: 0; z-index: 2147483648; background: #06060f; display: flex; flex-direction: column; transform: translateY(100%); transition: transform 350ms cubic-bezier(.2,.7,.3,1); will-change: transform; }
-        .game-overlay.active { transform: translateY(0); }
-        .game-overlay-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(6,6,15,.98); border-bottom: 1px solid rgba(255,255,255,.07); }
-        .game-overlay-title { display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 800; color: #f0f0f5; letter-spacing: .5px; }
-        .game-overlay-badge { font-size: .6rem; font-weight: 800; color: #1a1a2e; background: linear-gradient(135deg, var(--color-accent-text), var(--color-violet)); padding: 2px 7px; border-radius: 999px; letter-spacing: .8px; text-transform: uppercase; color: #fff; }
-        .game-close-btn { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #cbd5e1; font-size: 15px; display: flex; align-items: center; justify-content: center; }
-        .game-close-btn:hover { background: rgba(37,99,235,.2); color: #fff; }
-        #gameFrame { flex: 1; width: 100%; border: none; display: block; }
-
         /* ---------- Lite mode ---------- */
         html.lite-mode .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
         html.lite-mode .reveal { transition: none; }
@@ -410,38 +400,16 @@
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
         }
         @media (max-width: 640px) {
-            .container { width: min(calc(100% - 44px), 920px); }
-            .site-header .header-inner { height: 60px; }
-            .brand img { width: 32px; height: 32px; }
-            .hero { padding: 34px 0 42px; }
-            .hero h1 { font-size: clamp(1.8rem, 8vw, 2.3rem); }
-            .hero-lead { font-size: .98rem; }
-            .hero-points { gap: 8px; margin-top: 20px; }
-            .hero-point { padding: 7px 11px; }
-            .hero-ctas { margin-top: 20px; }
-            .profile-card { padding: 24px 18px 18px; border-radius: var(--radius-lg); }
-            .profile-card .btn { min-height: 48px; }
-            .avatar-container, .avatar { width: 80px; height: 80px; }
-            .avatar-container { margin: 4px 0 12px; }
-            .card-surface { padding: 16px; border-radius: var(--radius-md); }
-            .project-row { padding: 14px; gap: 11px; }
+            .container { width: min(calc(100% - 40px), 1080px); }
+            .card-surface { padding: 18px; }
+            .project-row { padding: 13px 14px; gap: 11px; }
             .project-row .roundel { width: 38px; height: 38px; border-radius: 11px; }
             .project-card p { font-size: .82rem; }
-            .project-featured { padding-top: 24px; }
-            .section-block { padding: 36px 0 4px; }
-            .section-head { margin-bottom: 20px; }
-            .section-title { font-size: 1.3rem; }
-            .section-lead { font-size: .88rem; }
-            .eyebrow { font-size: .7rem; padding: 6px 11px; }
-            .links-container { gap: 10px; }
-            .link-btn { padding: 11px 13px; min-height: 54px; gap: 11px; font-size: .9rem; }
-            .link-btn .roundel { width: 38px; height: 38px; border-radius: 11px; }
+            .section-block { padding: 40px 0 4px; }
             .donation-grid { gap: 8px; }
-            .donation-btn { padding: 14px 6px; font-size: .8rem; }
             .hero-ctas .btn { flex: 1; }
             .project-filter { display: flex; width: 100%; }
             .project-filter button { flex: 1; padding: 8px 6px; font-size: .75rem; }
-            .footer { margin-top: 44px; padding: 20px 0 28px; }
         }
         @media (max-width: 400px) {
             .top-btn span { display: none; }
@@ -494,7 +462,7 @@
                 <div class="hero-copy">
                     <p class="eyebrow"><span class="eyebrow-block" aria-hidden="true"></span>Independent Developer &amp; Digital Creator</p>
                     <h1 id="heroName">AsherMod — tools, mods &amp; web experiments.</h1>
-                    <p class="hero-lead">Driven by Curiosity — membangun tools dan aplikasi untuk komunitas Android dan gaming: dari emulator games, modifikasi Android, sampai otomasi dan developer tools.</p>
+                    <p class="hero-lead">Hanya Orang Biasa &gt;_ &lt; — membangun tools dan aplikasi untuk komunitas Android dan gaming: dari emulator games, modifikasi Android, sampai otomasi dan developer tools.</p>
                     <ul class="hero-points" role="list" aria-label="Ringkasan fokus">
                         <li class="hero-point"><span class="point-num">5</span><span class="point-label">Bidang fokus</span></li>
                         <li class="hero-point"><span class="point-num">Web</span><span class="point-label">&amp; Android</span></li>
@@ -566,26 +534,26 @@
             <div class="section-head">
                 <p class="eyebrow"><span class="eyebrow-block" aria-hidden="true"></span>Projects</p>
                 <h2 class="section-title" id="projectsTitle">Yang sedang dibangun</h2>
-                <p class="section-lead">Project independen — dari featured showcase sampai eksperimen kecil.</p>
+                <p class="section-lead">Project independen — dari Main showcase sampai eksperimen kecil.</p>
             </div>
             <div class="project-filter" role="group" aria-label="Filter kategori project">
                 <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
-                <button type="button" data-filter="featured" aria-pressed="false">Featured</button>
+                <button type="button" data-filter="Main" aria-pressed="false">Main</button>
                 <button type="button" data-filter="tools" aria-pressed="false">Tools &amp; Apps</button>
                 <button type="button" data-filter="side" aria-pressed="false">Side Projects</button>
                 <button type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
             </div>
 
-            <h3 class="project-category-title">Featured Projects</h3>
-            <div class="project-featured-grid">
-                <article class="project-card project-featured card-surface" data-category="featured">
-                    <span class="project-badge">Featured</span>
+            <h3 class="project-category-title">Main Projects</h3>
+            <div class="project-Main-grid">
+                <article class="project-card project-Main card-surface" data-category="Main">
+                    <span class="project-badge">Main</span>
                     <h3>AsherMod Portal</h3>
                     <p>Halaman bio link resmi ini — hub untuk game mods, emulator, referral, dan komunitas AsherMod.</p>
                     <ul class="project-tags" role="list"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li></ul>
                 </article>
-                <article class="project-card project-featured card-surface" data-category="featured">
-                    <span class="project-badge">Featured</span>
+                <article class="project-card project-Main card-surface" data-category="Main">
+                    <span class="project-badge">Main</span>
                     <h3>EmuZone</h3>
                     <p>Website dan koleksi game emulator untuk komunitas gaming Indonesia.</p>
                     <ul class="project-tags" role="list"><li class="chip">Web</li><li class="chip">Emulator</li><li class="chip">Gaming</li></ul>
@@ -627,7 +595,7 @@
                 <span class="roundel" aria-hidden="true"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg></span>
                 <div class="project-main">
                     <h3>AsherGo</h3>
-                    <p>Mini-game browser tersembunyi di balik easter egg profil ini. Coba ketuk avatar 3 kali!</p>
+                    <p>Mini-game browser ringan yang bisa dimainkan langsung dari halaman AsherMod.</p>
                     <a class="project-link" href="/AsherGo" target="_blank" rel="noopener noreferrer">Mainkan AsherGo <span aria-hidden="true">→</span></a>
                 </div>
             </article>
@@ -743,25 +711,6 @@
             </div>
             <button class="modal-close" id="modalClose">Tutup</button>
         </div>
-    </div>
-
-    <!-- =====================
-       SECRET GAME OVERLAY
-       ===================== -->
-    <div class="game-overlay" id="gameOverlay">
-        <div class="game-overlay-bar">
-            <div class="game-overlay-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="7" width="20" height="15" rx="2"></rect>
-                    <polyline points="17 2 12 7 7 2"></polyline>
-                </svg>
-                AsherGo
-                <span class="game-overlay-badge">Secret</span>
-            </div>
-            <button class="game-close-btn" id="gameClose" aria-label="Tutup game">✕</button>
-        </div>
-        <!-- src kosong dulu, diisi saat pertama kali dibuka (lazy load) -->
-        <iframe id="gameFrame" src="about:blank" allow="autoplay; fullscreen" title="AsherGo"></iframe>
     </div>
 
     <script>
@@ -948,93 +897,6 @@
             }
 
             // ==========================================
-			// SECRET GAME + EASTER EGGS
-			// ==========================================
-			var avatarEl    = document.querySelector('.avatar-container');
-			var gameOverlay = document.getElementById('gameOverlay');
-			var gameFrame   = document.getElementById('gameFrame');
-			var gameLoaded  = false;
-			var secretClicks = 0;
-			var secretTimer  = null;
-			var totalClicks  = 0; // counter kumulatif untuk easter egg 99 klik
-
-      if (avatarEl) {
-    avatarEl.addEventListener('contextmenu', function(e) {
-        e.preventDefault();
-        return false;
-    });
-                  }
-
-			// Blur/unblur halaman
-			function setPageBlur(on) {
-			var main = document.querySelector('.main-content');
-		    if (!main) return;
-		    main.style.transition = 'filter 0.45s ease';
-		    main.style.filter = on ? 'blur(8px)' : '';
-		}
-
-			function openSecretGame() {
-			    if (!gameOverlay) return;
-			    if (!gameLoaded) {
-    			   gameFrame.src = '/AsherGo.html';
-    			   gameLoaded = true;
-	   }
-		 setPageBlur(false); // unblur — game sudah nutup layar
-		 gameOverlay.classList.add('active');
-		document.body.style.overflow = 'hidden';
-	   }
-
-		  function closeSecretGame() {
-		      if (!gameOverlay) return;
-			     gameOverlay.classList.remove('active');
-			     document.body.style.overflow = '';
-		}
-
-		if (avatarEl) {
-		    avatarEl.style.cursor = 'pointer';
-
-		   avatarEl.addEventListener('click', function () {
-    	   secretClicks++;
-    	   totalClicks++;
-
-        if (secretTimer) clearTimeout(secretTimer);
-        secretTimer = setTimeout(function () { secretClicks = 0; }, 1500);
-
-        // Easter egg 99 klik 🏆
-        if (totalClicks === 99) {
-            showNotify('🏆 Badge: Orang Gabut Sedunia 🌍', 'info', 4500);
-            return;
-        }
-
-        // Secret game 3 klik
-        if (secretClicks >= 3) {
-            secretClicks = 0;
-            clearTimeout(secretTimer);
-
-            // Step 1 — blur halaman
-            setPageBlur(true);
-
-            // Step 2 — toast muncul setelah 350ms
-            setTimeout(function () {
-                showNotify('🎮 Secret Game Unlocked!', 'info');
-            }, 350);
-
-            // Step 3 — game kebuka setelah 1000ms
-            setTimeout(openSecretGame, 1000);
-				     }
-				 });
-			}
-
-				  var gameCloseBtn = document.getElementById('gameClose');
-				  if (gameCloseBtn) gameCloseBtn.addEventListener('click', closeSecretGame);
-
-				  document.addEventListener('keydown', function (e) {
-				  if (e.key === 'Escape' && gameOverlay && gameOverlay.classList.contains('active')) {
-    				   closeSecretGame();
-			    }
-			});
-
-            // ==========================================
             // INIT
             // ==========================================
             // ==========================================
@@ -1057,7 +919,7 @@
                             if (show) visibleByCategory[card.getAttribute('data-category')] = true;
                         });
                         // Sembunyikan judul kategori yang tidak punya kartu terlihat
-                        var catByTitle = { 'Featured Projects': 'featured', 'Tools & Applications': 'tools', 'Side Projects': 'side', 'Experiments': 'experiments' };
+                        var catByTitle = { 'Main Projects': 'Main', 'Tools & Applications': 'tools', 'Side Projects': 'side', 'Experiments': 'experiments' };
                         titles.forEach(function(title) {
                             var cat = catByTitle[title.textContent.trim()];
                             title.style.display = (filter === 'all' || visibleByCategory[cat]) ? '' : 'none';

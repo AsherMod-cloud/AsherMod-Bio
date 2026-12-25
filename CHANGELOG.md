@@ -2,7 +2,27 @@
 
 > **Catatan:** Changelog ini mulai aktif dipelihara sejak **14 Agustus 2026**. Perubahan sebelum tanggal tersebut tidak tercatat secara rinci.
 
-## [Unreleased]
+## [2.0.0] - 25 Desember 2026
+
+Redesign visual total "Midnight Blueprint" dengan Asher-Save sebagai referensi utama arah desain.
+
+### Added
+
+- Menambahkan CTA eksternal **Emulator Games ID** menuju `https://emuzone.my.id` pada halaman utama.
+- Menambahkan visual accent ungu khusus untuk CTA Emulator Games ID agar dapat dibedakan dari channel WhatsApp dan Referral Shortlink.
+
+- Section **About Me** (AsherMod sebagai Independent Developer & Digital Creator) dengan chip Areas of Focus dan Technologies.
+- Section **Projects** dengan filter kategori: Main Project, Tools & Applications, Side Projects, dan Experiments.
+- Project **am-linkgen** di Side Projects (`https://am-linkgen.pages.dev`) — project pertama AsherMod, tools unlock premium Alight Motion via inject ke API resmi.
+- Tags pada kartu Asher-Save (Downloader, TikTok, Instagram, Facebook, X, Side Project).
+- Design system v2 di `design-system/ashermod-bio-link/MASTER.md` (dan `MASTER-v2.md`).
+- Referral **Move2link** (`https://move2link.com/ref?id=f85429ee30566cdc`) menggantikan Snacklink di `referral.html`, termasuk JSON-LD dan `REFERRALS[]`.
+
+### Changed
+
+- Redesign total `index.html` dan `referral.html`: dark-first, aksen biru `#2563EB` + violet `#8B5CF6`, tipografi Inter tunggal, sticky header, hero 2-kolom dengan profile card, showcase project, dan link rows dengan roundel — token diadaptasi dari Asher-Save.
+- Referral Snacklink diganti Move2link dengan deskripsi CPM hingga $8 dan payout PayPal/Binance Pay/DANA (min. $5).
+- Penyempurnaan ukuran mobile: gutter diperlebar, container dibatasi 920px, padding kartu/link/profile diperkecil, avatar 80px, touch target tetap ≥44px.
 
 ### Fixed
 
@@ -13,17 +33,14 @@
 - Mengurangi density card project: padding, icon roundel, ukuran teks, jarak tag, dan jarak CTA dibuat lebih compact agar informasi lebih nyaman dipindai di layar mobile.
 - Merapikan link rows, donation tiles, dan referral cards agar proporsinya tidak terasa terlalu besar dibanding viewport.
 
-
-### Added
-
-- Menambahkan CTA eksternal **Emulator Games ID** menuju `https://emulator-games-id.pages.dev` pada halaman utama.
-- Menambahkan visual accent ungu khusus untuk CTA Emulator Games ID agar dapat dibedakan dari channel WhatsApp dan Referral Shortlink.
-
-### Fixed
-
 - Memperbaiki deteksi `lite-mode` yang sebelumnya menganggap **PWA standalone** sebagai WebView, sehingga background smoke & particle tidak muncul saat aplikasi diinstall dari Chrome.
 - Menambahkan deteksi `isStandalone` melalui tiga metode: `matchMedia('(display-mode: standalone)')`, `navigator.standalone`, dan `document.referrer.includes('android-app://')`.
 - Menggabungkan deteksi **low-memory** dengan `navigator.hardwareConcurrency` (RAM ≤ 2GB **dan** CPU ≤ 2 core) agar perangkat dengan RAM 2GB namun CPU 4-core tidak lagi masuk `lite-mode` secara keliru.
+
+### Removed
+
+- Background partikel, lapisan smoke, dan noise overlay.
+- Animasi ring/glow avatar, efek shine pada link, typing animation bio, tombol FAB scroll-top, dan font Space Grotesk.
 
 ## [1.1.1] - 2 Oktober 2026
 
