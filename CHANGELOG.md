@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Menambah breathing room pada layout mobile agar konten tidak terasa menempel ke tepi layar.
+- Menyamakan gutter halaman utama dan referral dengan spacing v2 serta safe-area padding untuk perangkat bernotch.
+- Menambah jarak vertikal hero dan section agar hierarchy visual lebih tenang dan tidak terlalu padat.
+- Mempertahankan gutter 20px bahkan pada layar di bawah 400px agar layout tidak kembali terasa mepet.
+- Mengurangi density card project: padding, icon roundel, ukuran teks, jarak tag, dan jarak CTA dibuat lebih compact agar informasi lebih nyaman dipindai di layar mobile.
+- Merapikan link rows, donation tiles, dan referral cards agar proporsinya tidak terasa terlalu besar dibanding viewport.
+
+
 ### Added
 
 - Menambahkan CTA eksternal **Emulator Games ID** menuju `https://emulator-games-id.pages.dev` pada halaman utama.
